@@ -1,0 +1,882 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Righteous&display=swap");
+
+/* Reset & base
+   ------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DM Mono";
+}
+
+a,
+p {
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 0.9;
+  display: block;
+}
+
+/* Navigation
+   ------------------------------------------------------------------------- */
+nav {
+  position: fixed;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.site-name a {
+  width: 4rem;
+  font-family: "Righteous";
+  font-size: 2rem;
+}
+
+.menu p {
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.25rem;
+  background-color: #000;
+  color: #fff;
+}
+
+/* Hero & canvas
+   ------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 2;
+}
+
+/* Face-off section — pinned Ronaldo → Messi hand-off
+   -------------------------------------------------------------------------
+   Full-screen section pinned by ScrollTrigger; every element is positioned
+   absolutely and moved with transforms only (see comparison.js). Each side
+   carries its kit color as the single accent. */
+.faceoff {
+  --cr7: #e63329;
+  --leo: #75aadb;
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  background-color: #0a0a0a;
+  overflow: hidden;
+}
+
+/* Ghost numerals — huge, barely-there Righteous digits behind each player. */
+.faceoff .ghost {
+  position: absolute;
+  top: 50%;
+  font-family: "Righteous";
+  font-size: min(56vh, 42vw);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.06);
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.faceoff .ghost--7 {
+  left: 32%;
+}
+
+.faceoff .ghost--10 {
+  left: 66%;
+}
+
+/* Accent glows — soft radial bleeds behind each player. */
+.faceoff .glow {
+  position: absolute;
+  top: 55%;
+  width: 95vmin;
+  height: 95vmin;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.faceoff .glow--cr7 {
+  left: 34%;
+  background: radial-gradient(
+    circle,
+    rgba(230, 51, 41, 0.35) 0%,
+    rgba(230, 51, 41, 0) 65%
+  );
+}
+
+.faceoff .glow--leo {
+  left: 64%;
+  background: radial-gradient(
+    circle,
+    rgba(117, 170, 219, 0.35) 0%,
+    rgba(117, 170, 219, 0) 65%
+  );
+}
+
+/* Players — anchored to the bottom edge so they feel grounded. */
+.faceoff .player {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 80vh;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+/* Messi sits above Ronaldo so the crossover reads as a hand-off. */
+.faceoff .player--leo {
+  z-index: 4;
+}
+
+.faceoff .player img {
+  display: block;
+  height: 100%;
+  width: auto;
+  /* The real-time entrance pop scales the img while the scrubbed timeline
+     owns the wrapper — the two transforms compose instead of fighting. */
+  will-change: transform;
+}
+
+/* Inner span for the ghost digits: the scrub animates the .ghost wrapper's
+   scale, the entrance pop animates this span. */
+.faceoff .ghost-digit {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Stat blocks — Ronaldo's on the right, Messi's on the left. */
+.faceoff .stats {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.faceoff .stats--cr7 {
+  right: 7vw;
+}
+
+.faceoff .stats--leo {
+  left: 7vw;
+}
+
+.faceoff .stats-name {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  margin-bottom: 1.5rem;
+  will-change: transform, opacity;
+}
+
+.faceoff .stats ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.faceoff .stat-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  will-change: transform, opacity;
+}
+
+.faceoff .stat-value {
+  font-family: "Righteous";
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.faceoff .stats--cr7 .stat-value {
+  color: var(--cr7);
+}
+
+.faceoff .stats--leo .stat-value {
+  color: var(--leo);
+}
+
+.faceoff .stat-label {
+  font-family: "DM Mono";
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Section footer — slash-separated micro-labels, mirroring the hero footer. */
+.faceoff-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.faceoff-footer p {
+  color: #fff;
+}
+
+/* Mobile — player centered, stats overlay the lower third. The travel
+   distances shrink via the function-based values in comparison.js. */
+@media (max-width: 767px) {
+  .faceoff .player {
+    height: 56vh;
+    bottom: 24vh;
+  }
+
+  .faceoff .stats--cr7,
+  .faceoff .stats--leo {
+    top: auto;
+    right: auto;
+    left: 2rem;
+    bottom: 6rem;
+    transform: none;
+  }
+
+  .faceoff .stats ul {
+    gap: 0.9rem;
+  }
+
+  .faceoff .stat-value {
+    font-size: 1.8rem;
+  }
+
+  .faceoff .stat-line,
+  .faceoff .stats-name {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  }
+
+  .faceoff .ghost--7,
+  .faceoff .ghost--10,
+  .faceoff .glow--cr7,
+  .faceoff .glow--leo {
+    left: 50%;
+  }
+}
+
+/* Reduced motion — no pin, no timeline: a calm stacked layout with both
+   players and their stats fully visible (comparison.js adds .is-static). */
+.faceoff.is-static {
+  height: auto;
+  padding: 6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+.faceoff.is-static .ghost,
+.faceoff.is-static .glow {
+  display: none;
+}
+
+.faceoff.is-static .player,
+.faceoff.is-static .stats {
+  position: static;
+  transform: none;
+}
+
+.faceoff.is-static .player {
+  height: auto;
+}
+
+.faceoff.is-static .player img {
+  height: auto;
+  max-height: 70vh;
+  max-width: 100%;
+}
+
+.faceoff.is-static .faceoff-footer {
+  position: static;
+  padding: 0;
+}
+
+/* Verdict, beat A — "WHO IS YOUR GOAT?"
+   -------------------------------------------------------------------------
+   Pinned full-screen question, mostly negative space: masked Righteous
+   words over accent-tinted ghost numerals — the same language as the
+   face-off, stripped down to type. */
+.question {
+  --cr7: #e63329;
+  --leo: #75aadb;
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  background-color: #0a0a0a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ghost numerals — the face-off's digits, tinted toward each kit color. */
+.question .ghost {
+  position: absolute;
+  top: 50%;
+  font-family: "Righteous";
+  font-size: min(52vh, 40vw);
+  line-height: 1;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* Strong enough that the red/blue reads as color, still quiet enough to
+   sit behind the headline. Blue is perceptually brighter on dark, so it
+   gets a touch less alpha to keep the pair balanced. */
+.question .ghost--q7 {
+  left: 20%;
+  color: rgba(230, 51, 41, 0.26);
+}
+
+.question .ghost--q10 {
+  left: 80%;
+  color: rgba(117, 170, 219, 0.2);
+}
+
+/* Headline — each word sits inside an overflow-hidden mask; the inner span
+   slides up through it (goat-vote.js). "GOAT?" gets its own line and its
+   own overshoot punch on the wrapper. */
+.q-headline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-family: "Righteous";
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  will-change: transform;
+}
+
+.q-line {
+  display: flex;
+  justify-content: center;
+  gap: 0.35em;
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  line-height: 1;
+}
+
+.q-line--goat {
+  font-size: clamp(4.2rem, 16vw, 13rem);
+}
+
+.q-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.q-word--goat {
+  will-change: transform;
+}
+
+.q-word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Section footer — slash-separated micro-labels, same as the others. */
+.question-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.question-footer p {
+  color: #fff;
+}
+
+/* Verdict, beat B — the vote
+   -------------------------------------------------------------------------
+   Split two-choice panel. z-order tells the story: panel layers (glow 1 /
+   cutout 3 / name 4) sit under the flood (6), and the result layer rides
+   on top of everything (7). */
+.vote {
+  --cr7: #e63329;
+  --leo: #75aadb;
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  background-color: #0a0a0a;
+  overflow: hidden;
+}
+
+.vote-panels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.vote-panel {
+  position: relative;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Once voted, the panels go inert; only the result layer takes input. */
+.vote.is-voted .vote-panel {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Accent glows — same radial bleed as the face-off; a faint idle presence
+   that blooms on hover (goat-vote.js drives the opacity/scale). */
+.vote-glow {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 80vmin;
+  height: 80vmin;
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.vote-panel--cr7 .vote-glow {
+  background: radial-gradient(
+    circle,
+    rgba(230, 51, 41, 0.35) 0%,
+    rgba(230, 51, 41, 0) 65%
+  );
+}
+
+.vote-panel--leo .vote-glow {
+  background: radial-gradient(
+    circle,
+    rgba(117, 170, 219, 0.35) 0%,
+    rgba(117, 170, 219, 0) 65%
+  );
+}
+
+/* Cutouts — grounded on the bottom edge like the face-off players. The
+   wrapper takes entrance/recenter moves, the img takes hover scale and
+   cursor parallax: the two transforms compose instead of fighting. */
+.vote-cutout {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 62vh;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.vote-cutout img {
+  display: block;
+  height: 100%;
+  width: auto;
+  will-change: transform, opacity;
+}
+
+.vote-name {
+  display: block;
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 4;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  will-change: opacity;
+}
+
+/* Flood layers — hidden until a vote builds them a timeline. */
+.vote-flood {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.vote-flood--cr7 {
+  background-color: var(--cr7);
+}
+
+.vote-flood--leo {
+  background-color: var(--leo);
+}
+
+/* Result layer — verdict stamp, share bar, reset. Children start hidden;
+   the vote timeline reveals them, so reversing hides them again. */
+.vote-result {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.result-head {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.result-stamp {
+  font-family: "Righteous";
+  /* Righteous ships a single 400 weight — don't let the global p rule
+     force a synthesized bold. */
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 6.5rem);
+  line-height: 1;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.result-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Share bar — two accent segments meeting edge to edge. Widths are laid
+   out once from the JS constants; only scaleX ever animates. */
+.result-bar {
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  bottom: 18%;
+  height: 4px;
+}
+
+.result-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  will-change: transform;
+}
+
+.result-fill--cr7 {
+  left: 0;
+  background-color: var(--cr7);
+}
+
+.result-fill--leo {
+  right: 0;
+  background-color: var(--leo);
+}
+
+.result-shares {
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  bottom: calc(18% + 1.1rem);
+  display: flex;
+  justify-content: space-between;
+}
+
+.result-shares p {
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+}
+
+.vote-again {
+  position: absolute;
+  bottom: 9%;
+  left: 0;
+  width: 100%;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  font-family: "DM Mono";
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.vote-again:hover {
+  color: #fff;
+}
+
+/* Mobile — panels stack vertically; the flood sweeps vertically instead
+   (goat-vote.js checks the breakpoint when it builds the vote timeline). */
+@media (max-width: 767px) {
+  .question .ghost--q7 {
+    left: 28%;
+  }
+
+  .question .ghost--q10 {
+    left: 72%;
+  }
+
+  .vote-panels {
+    flex-direction: column;
+  }
+
+  .vote-cutout {
+    height: 38vh;
+  }
+
+  .vote-glow {
+    width: 64vmin;
+    height: 64vmin;
+  }
+
+  .vote-name {
+    bottom: 1.25rem;
+  }
+
+  .result-bar {
+    bottom: 22%;
+  }
+
+  .result-shares {
+    bottom: calc(22% + 1.1rem);
+  }
+}
+
+/* Footer — the credits rolling on a great match
+   -------------------------------------------------------------------------
+   Full-screen closing moment: masked "GOAT ERA", the velocity-reactive
+   marquee, the credit line, and the same slash-separated sign-off bar as
+   every section before it. All motion lives in footer.js. */
+.footer {
+  --cr7: #e63329;
+  --leo: #75aadb;
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: #0a0a0a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.5rem, 7vh, 5rem);
+  padding: 6rem 0 8rem;
+}
+
+/* Headline — the micro-label every section signs off with, promoted to the
+   closing statement. Same masks as "WHO IS YOUR GOAT?". */
+.f-headline {
+  font-family: "Righteous";
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+}
+
+.f-line {
+  display: flex;
+  justify-content: center;
+  gap: 0.35em;
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  line-height: 1;
+}
+
+.f-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.f-word--era {
+  will-change: transform;
+}
+
+.f-word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Marquee — the giant band. Two identical strips sit in a row (footer.js
+   clones the second); the loop slides each by its own width, so the wrap
+   is invisible. */
+.marquee {
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-family: "Righteous";
+  font-size: clamp(2.6rem, 11vw, 10rem);
+  line-height: 1.1;
+  color: #fff;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The dots carry the only color — alternating kits, quietly. An even item
+   count per strip keeps the alternation seamless across the loop's wrap. */
+.marquee-dot {
+  font-size: 0.32em;
+  margin: 0 0.9em;
+}
+
+.marquee-item:nth-child(odd) .marquee-dot {
+  color: var(--cr7);
+}
+
+.marquee-item:nth-child(even) .marquee-dot {
+  color: var(--leo);
+}
+
+/* Credit — one slash-separated DM Mono line; "Mike" is the footer's single
+   interactive accent. */
+.f-credit {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  /* The global p rule's 0.9 is too tight once this wraps on small screens. */
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 0 2rem;
+  will-change: transform, opacity;
+}
+
+.credit-name {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* The wipe — masked by the name's own box, same trick as the word reveals.
+   footer.js slides it through: in from the left, out to the right. */
+.credit-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--cr7);
+  will-change: transform;
+}
+
+/* Sign-off bar — the same slash-separated micro-labels as every section. */
+.footer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  will-change: transform, opacity;
+}
+
+.footer-bar p {
+  color: #fff;
+}
+
+/* Mobile — the marquee clamps down via its font clamp; the bar stacks. */
+@media (max-width: 767px) {
+  .footer {
+    gap: clamp(2rem, 5vh, 3rem);
+  }
+
+  .footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* Reduced motion — everything sits settled (footer.js adds .is-static and
+   never starts the loop); "Mike" keeps a plain color swap on hover. */
+.footer.is-static .credit-underline {
+  display: none;
+}
+
+.footer.is-static .credit-name:hover {
+  color: var(--cr7);
+}

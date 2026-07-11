@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ronaldo Messi</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="site-name">
+        <a href="#">Ronaldo Messi</a>
+      </div>
+      <div class="menu">
+        <p>Menu</p>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <canvas></canvas>
+
+      <div class="hero-footer">
+        <p>Born to score / Built to reign</p>
+        <p>GOAT era / <span id="year">2026</span></p>
+      </div>
+    </section>
+
+    <!-- Face-off section: pinned full-screen, scrubbed by scroll. Ronaldo
+         enters first with his stats, then hands off mid-screen to Messi.
+         All choreography lives in comparison.js. -->
+    <section class="faceoff">
+      <!-- Decorative layers (glow + ghost numerals), behind the players. -->
+      <div class="ghost ghost--7" aria-hidden="true"><span class="ghost-digit">7</span></div>
+      <div class="ghost ghost--10" aria-hidden="true"><span class="ghost-digit">10</span></div>
+      <div class="glow glow--cr7" aria-hidden="true"></div>
+      <div class="glow glow--leo" aria-hidden="true"></div>
+
+      <div class="player player--cr7">
+        <img src="/ronaldo.png" alt="Cristiano Ronaldo in the red Portugal number 7 kit" />
+      </div>
+
+      <div class="stats stats--cr7">
+        <p class="stats-name">Cristiano Ronaldo / Portugal</p>
+        <ul>
+          <li class="stat-line"><span class="stat-value">5×</span><span class="stat-label">Ballon d'Or</span></li>
+          <li class="stat-line"><span class="stat-value">5×</span><span class="stat-label">Champions League</span></li>
+          <li class="stat-line"><span class="stat-value">900+</span><span class="stat-label">Career Goals</span></li>
+          <li class="stat-line"><span class="stat-value">2016</span><span class="stat-label">Euro Champion</span></li>
+        </ul>
+      </div>
+
+      <div class="player player--leo">
+        <img src="/messi.png" alt="Lionel Messi in the Argentina number 10 kit" />
+      </div>
+
+      <div class="stats stats--leo">
+        <p class="stats-name">Lionel Messi / Argentina</p>
+        <ul>
+          <li class="stat-line"><span class="stat-value">8×</span><span class="stat-label">Ballon d'Or</span></li>
+          <li class="stat-line"><span class="stat-value">4×</span><span class="stat-label">Champions League</span></li>
+          <li class="stat-line"><span class="stat-value">800+</span><span class="stat-label">Career Goals</span></li>
+          <li class="stat-line"><span class="stat-value">2022</span><span class="stat-label">World Cup</span></li>
+        </ul>
+      </div>
+
+      <div class="faceoff-footer">
+        <p>Head to head / GOAT era</p>
+        <p>CR7 / L10</p>
+      </div>
+    </section>
+
+    <!-- Verdict, beat A: the question. Pinned full-screen; the headline
+         unmasks word by word while tinted ghost numerals drift behind it.
+         All choreography lives in goat-vote.js. -->
+    <section class="question">
+      <div class="ghost ghost--q7" aria-hidden="true"><span class="ghost-digit">7</span></div>
+      <div class="ghost ghost--q10" aria-hidden="true"><span class="ghost-digit">10</span></div>
+
+      <h2 class="q-headline" aria-label="Who is your GOAT?">
+        <span class="q-line" aria-hidden="true">
+          <span class="q-word"><span class="q-word-inner">WHO</span></span>
+          <span class="q-word"><span class="q-word-inner">IS</span></span>
+          <span class="q-word"><span class="q-word-inner">YOUR</span></span>
+        </span>
+        <span class="q-line q-line--goat" aria-hidden="true">
+          <span class="q-word q-word--goat"><span class="q-word-inner">GOAT?</span></span>
+        </span>
+      </h2>
+
+      <div class="question-footer">
+        <p>The verdict / GOAT era</p>
+        <p>Your call / 7 or 10</p>
+      </div>
+    </section>
+
+    <!-- Verdict, beat B: the vote. Two tappable halves; every interaction is
+         an event-driven timeline in goat-vote.js. The pick persists in
+         localStorage so a return visitor lands on the verdict. -->
+    <section class="vote">
+      <div class="vote-panels">
+        <button class="vote-panel vote-panel--cr7" type="button" aria-label="Vote Cristiano Ronaldo as the GOAT">
+          <span class="vote-glow" aria-hidden="true"></span>
+          <span class="vote-cutout"><img src="/ronaldo.png" alt="" /></span>
+          <span class="vote-name">Cristiano Ronaldo / 7</span>
+        </button>
+        <button class="vote-panel vote-panel--leo" type="button" aria-label="Vote Lionel Messi as the GOAT">
+          <span class="vote-glow" aria-hidden="true"></span>
+          <span class="vote-cutout"><img src="/messi.png" alt="" /></span>
+          <span class="vote-name">Lionel Messi / 10</span>
+        </button>
+      </div>
+
+      <!-- Flood layers: the chosen color slams edge-to-edge on vote, then
+           settles into a tinted afterglow behind the verdict. -->
+      <div class="vote-flood vote-flood--cr7" aria-hidden="true"></div>
+      <div class="vote-flood vote-flood--leo" aria-hidden="true"></div>
+
+      <div class="vote-result" aria-live="polite">
+        <div class="result-head">
+          <p class="result-stamp">The GOAT.</p>
+          <p class="result-name"></p>
+        </div>
+        <div class="result-shares" aria-hidden="true">
+          <p><span class="share-num share-num--cr7">0</span>% / CR7</p>
+          <p><span class="share-num share-num--leo">0</span>% / L10</p>
+        </div>
+        <div class="result-bar" aria-hidden="true">
+          <span class="result-fill result-fill--cr7"></span>
+          <span class="result-fill result-fill--leo"></span>
+        </div>
+        <button class="vote-again" type="button">Vote again</button>
+      </div>
+    </section>
+
+    <!-- Footer: the credits rolling on a great match. "GOAT ERA" unmasks
+         word by word, a velocity-reactive marquee carries the closing line,
+         and the bar signs off like every section before it. All choreography
+         lives in footer.js. -->
+    <footer class="footer">
+      <h2 class="f-headline" aria-label="GOAT era">
+        <span class="f-line" aria-hidden="true">
+          <span class="f-word"><span class="f-word-inner">GOAT</span></span>
+          <span class="f-word f-word--era"><span class="f-word-inner">ERA</span></span>
+        </span>
+      </h2>
+
+      <!-- Decorative band — the phrase reads accessibly in the credit line
+           below; footer.js clones the track for the seamless loop. -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">FOR THE LOVE OF FOOTBALL<span class="marquee-dot">•</span></span>
+          <span class="marquee-item">FOR THE LOVE OF FOOTBALL<span class="marquee-dot">•</span></span>
+          <span class="marquee-item">FOR THE LOVE OF FOOTBALL<span class="marquee-dot">•</span></span>
+          <span class="marquee-item">FOR THE LOVE OF FOOTBALL<span class="marquee-dot">•</span></span>
+        </div>
+      </div>
+
+      <p class="f-credit">
+        Developer: <span class="credit-name">Mike<span class="credit-underline" aria-hidden="true"></span></span> / For the love of football
+      </p>
+
+      <div class="footer-bar">
+        <p>© <span id="footer-year">2026</span> / GOAT era</p>
+        <p>CR7 / L10</p>
+      </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="comparison.js"></script>
+    <script type="module" src="goat-vote.js"></script>
+    <script type="module" src="footer.js"></script>
+  </body>
+</html>
